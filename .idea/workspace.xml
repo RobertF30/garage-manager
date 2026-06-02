@@ -1,8 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <project version="4">
   <component name="ChangeListManager">
-    <list default="true" id="e91b624e-3baf-4e35-865a-c463c2791128" name="Changes" comment="">
+    <list default="true" id="e91b624e-3baf-4e35-865a-c463c2791128" name="Changes" comment="app fixed for https">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/prisma/schema.prisma" beforeDir="false" afterPath="$PROJECT_DIR$/prisma/schema.prisma" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -20,6 +21,18 @@
   <component name="Git.Settings">
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
   </component>
+  <component name="GitHubPullRequestSearchHistory"><![CDATA[{
+  "lastFilter": {
+    "state": "OPEN",
+    "assignee": "RobertF30"
+  }
+}]]></component>
+  <component name="GithubPullRequestsUISettings"><![CDATA[{
+  "selectedUrlAndAccountId": {
+    "url": "https://github.com/RobertF30/garage-manager.git",
+    "accountId": "db05fa70-abd8-4483-85a9-67d3a980aa70"
+  }
+}]]></component>
   <component name="ProjectColorInfo">{
   &quot;customColor&quot;: &quot;&quot;,
   &quot;associatedIndex&quot;: 4
@@ -48,6 +61,7 @@
     "Playwright.debug page load.executor": "Run",
     "RunOnceActivity.ShowReadmeOnStart": "true",
     "RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252": "true",
+    "RunOnceActivity.git.unshallow": "true",
     "RunOnceActivity.typescript.service.memoryLimit.init": "true",
     "git-widget-placeholder": "main",
     "ignore.virus.scanning.warn.message": "true",
@@ -184,8 +198,18 @@
       <workItem from="1779347486472" duration="2602000" />
       <workItem from="1779893868854" duration="5393000" />
       <workItem from="1779951970602" duration="2868000" />
-      <workItem from="1780408308225" duration="1787000" />
+      <workItem from="1780408308225" duration="3116000" />
+      <workItem from="1780429933495" duration="324000" />
     </task>
+    <task id="LOCAL-00001" summary="app fixed for https">
+      <option name="closed" value="true" />
+      <created>1780410401795</created>
+      <option name="number" value="00001" />
+      <option name="presentableId" value="LOCAL-00001" />
+      <option name="project" value="LOCAL" />
+      <updated>1780410401795</updated>
+    </task>
+    <option name="localTasksCounter" value="2" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -193,5 +217,9 @@
   </component>
   <component name="UnknownFeatures">
     <option featureType="com.intellij.fileTypeFactory" implementationName="*.prisma" />
+  </component>
+  <component name="VcsManagerConfiguration">
+    <MESSAGE value="app fixed for https" />
+    <option name="LAST_COMMIT_MESSAGE" value="app fixed for https" />
   </component>
 </project>

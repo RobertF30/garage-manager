@@ -1,0 +1,194 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="ChangeListManager">
+    <list default="true" id="e91b624e-3baf-4e35-865a-c463c2791128" name="Changes" comment="" />
+    <option name="SHOW_DIALOG" value="false" />
+    <option name="HIGHLIGHT_CONFLICTS" value="true" />
+    <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
+    <option name="LAST_RESOLUTION" value="IGNORE" />
+  </component>
+  <component name="FileTemplateManagerImpl">
+    <option name="RECENT_TEMPLATES">
+      <list>
+        <option value="HTML File" />
+        <option value="JavaScript File" />
+      </list>
+    </option>
+  </component>
+  <component name="Git.Settings">
+    <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
+  </component>
+  <component name="ProjectColorInfo">{
+  &quot;customColor&quot;: &quot;&quot;,
+  &quot;associatedIndex&quot;: 4
+}</component>
+  <component name="ProjectId" id="3BY25SEL57HhKpna6X74FBTq0CL" />
+  <component name="ProjectViewState">
+    <option name="hideEmptyMiddlePackages" value="true" />
+    <option name="showLibraryContents" value="true" />
+  </component>
+  <component name="PropertiesComponent">{
+  &quot;keyToString&quot;: {
+    &quot;DefaultHtmlFileTemplate&quot;: &quot;HTML File&quot;,
+    &quot;JavaScript Debug.index.html.executor&quot;: &quot;Run&quot;,
+    &quot;Jest.Auth Integration Tests (GraphQL).register should create user and return token.executor&quot;: &quot;Debug&quot;,
+    &quot;Jest.Vehicle Service - Prisma Integration Tests.getStats returns correct counts.executor&quot;: &quot;Debug&quot;,
+    &quot;Jest.Vehicle Service Unit Tests (1).executor&quot;: &quot;Run&quot;,
+    &quot;Jest.Vehicle Service Unit Tests.executor&quot;: &quot;Run&quot;,
+    &quot;ModuleVcsDetector.initialDetectionPerformed&quot;: &quot;true&quot;,
+    &quot;Playwright.Add vehicle - valid data.executor&quot;: &quot;Run&quot;,
+    &quot;Playwright.Add vehicle - validation empty fields.executor&quot;: &quot;Run&quot;,
+    &quot;Playwright.Add vehicle.executor&quot;: &quot;Run&quot;,
+    &quot;Playwright.Dashboard loads and paginates.executor&quot;: &quot;Run&quot;,
+    &quot;Playwright.Delete vehicle.executor&quot;: &quot;Run&quot;,
+    &quot;Playwright.Edit vehicle status.executor&quot;: &quot;Run&quot;,
+    &quot;Playwright.app.spec.js.executor&quot;: &quot;Run&quot;,
+    &quot;Playwright.debug page load.executor&quot;: &quot;Run&quot;,
+    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.typescript.service.memoryLimit.init&quot;: &quot;true&quot;,
+    &quot;ignore.virus.scanning.warn.message&quot;: &quot;true&quot;,
+    &quot;javascript.nodejs.core.library.configured.version&quot;: &quot;22.22.1&quot;,
+    &quot;javascript.nodejs.core.library.typings.version&quot;: &quot;22.19.19&quot;,
+    &quot;last_opened_file_path&quot;: &quot;C:/Users/Asus/source/repos/Sem_4/MPP/garage_manager2&quot;,
+    &quot;nodejs.jest.jest_package&quot;: &quot;C:/Users/Asus/source/repos/Sem_4/MPP/garage_manager2/node_modules/jest&quot;,
+    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
+    &quot;npm.test.executor&quot;: &quot;Run&quot;,
+    &quot;npm.test:frontend.executor&quot;: &quot;Run&quot;,
+    &quot;settings.editor.selected.configurable&quot;: &quot;project.propDebugger&quot;,
+    &quot;ts.external.directory.path&quot;: &quot;C:\\Program Files\\JetBrains\\WebStorm 2025.3.4\\plugins\\javascript-plugin\\jsLanguageServicesImpl\\external&quot;,
+    &quot;vue.rearranger.settings.migration&quot;: &quot;true&quot;
+  }
+}</component>
+  <component name="RecentsManager">
+    <key name="MoveFile.RECENT_KEYS">
+      <recent name="C:\Users\Asus\source\repos\Sem_4\MPP\garage_manager2" />
+      <recent name="C:\Users\Asus\source\repos\Sem_4\MPP\garage_manager2\server" />
+      <recent name="C:\Users\Asus\source\repos\Sem_4\MPP\garage_manager2\client" />
+    </key>
+  </component>
+  <component name="RunManager" selected="Jest.Auth Integration Tests (GraphQL).register should create user and return token">
+    <configuration name="Auth Integration Tests (GraphQL).register should create user and return token" type="JavaScriptTestRunnerJest" temporary="true" nameIsGenerated="true">
+      <node-interpreter value="project" />
+      <jest-package value="$PROJECT_DIR$/node_modules/jest" />
+      <working-dir value="$PROJECT_DIR$" />
+      <envs />
+      <scope-kind value="TEST" />
+      <test-file value="$PROJECT_DIR$/server/tests/auth.test.js" />
+      <test-names>
+        <test-name value="Auth Integration Tests (GraphQL)" />
+        <test-name value="register should create user and return token" />
+      </test-names>
+      <method v="2" />
+    </configuration>
+    <configuration name="Vehicle Service - Prisma Integration Tests.getStats returns correct counts" type="JavaScriptTestRunnerJest" temporary="true" nameIsGenerated="true">
+      <node-interpreter value="project" />
+      <jest-package value="$PROJECT_DIR$/node_modules/jest" />
+      <working-dir value="$PROJECT_DIR$" />
+      <envs />
+      <scope-kind value="TEST" />
+      <test-file value="$PROJECT_DIR$/server/tests/vehicleService.test.js" />
+      <test-names>
+        <test-name value="Vehicle Service - Prisma Integration Tests" />
+        <test-name value="getStats returns correct counts" />
+      </test-names>
+      <method v="2" />
+    </configuration>
+    <configuration name="Vehicle Service Unit Tests (1)" type="JavaScriptTestRunnerJest" temporary="true" nameIsGenerated="true">
+      <node-interpreter value="project" />
+      <jest-package value="$PROJECT_DIR$/node_modules/jest" />
+      <working-dir value="$PROJECT_DIR$" />
+      <envs />
+      <scope-kind value="SUITE" />
+      <test-file value="$PROJECT_DIR$/server/tests/vehicleService.test.js" />
+      <test-names>
+        <test-name value="Vehicle Service Unit Tests" />
+      </test-names>
+      <method v="2" />
+    </configuration>
+    <configuration name="Vehicle Service Unit Tests" type="JavaScriptTestRunnerJest" temporary="true" nameIsGenerated="true">
+      <node-interpreter value="project" />
+      <jest-package value="$PROJECT_DIR$/node_modules/jest" />
+      <working-dir value="$PROJECT_DIR$" />
+      <envs />
+      <scope-kind value="SUITE" />
+      <test-file value="$PROJECT_DIR$/server/tests/vehicleService.tests.js" />
+      <test-names>
+        <test-name value="Vehicle Service Unit Tests" />
+      </test-names>
+      <method v="2" />
+    </configuration>
+    <configuration name="Add vehicle - valid data" type="JavaScriptTestRunnerPlaywright" temporary="true" nameIsGenerated="true">
+      <node-interpreter value="project" />
+      <playwright-package value="$PROJECT_DIR$/node_modules/@playwright/test" />
+      <working-dir value="$PROJECT_DIR$" />
+      <envs />
+      <scope-kind value="TEST" />
+      <test-file value="$PROJECT_DIR$/server/tests/app.spec.js" />
+      <test-names>
+        <test-name value="Add vehicle - valid data" />
+      </test-names>
+      <method v="2" />
+    </configuration>
+    <recent_temporary>
+      <list>
+        <item itemvalue="Jest.Auth Integration Tests (GraphQL).register should create user and return token" />
+        <item itemvalue="Jest.Vehicle Service - Prisma Integration Tests.getStats returns correct counts" />
+        <item itemvalue="Playwright.Add vehicle - valid data" />
+        <item itemvalue="Jest.Vehicle Service Unit Tests (1)" />
+        <item itemvalue="Jest.Vehicle Service Unit Tests" />
+      </list>
+    </recent_temporary>
+  </component>
+  <component name="SharedIndexes">
+    <attachedChunks>
+      <set>
+        <option value="bundled-js-predefined-d6986cc7102b-9b0f141eb926-JavaScript-WS-253.32098.39" />
+      </set>
+    </attachedChunks>
+  </component>
+  <component name="TaskManager">
+    <task active="true" id="Default" summary="Default task">
+      <changelist id="e91b624e-3baf-4e35-865a-c463c2791128" name="Changes" comment="" />
+      <created>1774651500602</created>
+      <option name="number" value="Default" />
+      <option name="presentableId" value="Default" />
+      <updated>1774651500602</updated>
+      <workItem from="1774651501836" duration="262000" />
+      <workItem from="1774654433676" duration="2972000" />
+      <workItem from="1774732232524" duration="41000" />
+      <workItem from="1775036409183" duration="14084000" />
+      <workItem from="1775114853469" duration="4705000" />
+      <workItem from="1775120687581" duration="1121000" />
+      <workItem from="1775231924493" duration="39000" />
+      <workItem from="1776845679358" duration="15076000" />
+      <workItem from="1776928043425" duration="3635000" />
+      <workItem from="1777400592391" duration="303000" />
+      <workItem from="1777401146304" duration="10185000" />
+      <workItem from="1777461158664" duration="3783000" />
+      <workItem from="1777532873302" duration="1634000" />
+      <workItem from="1777743269004" duration="41000" />
+      <workItem from="1778000826080" duration="999000" />
+      <workItem from="1778077162940" duration="8444000" />
+      <workItem from="1778096195902" duration="77000" />
+      <workItem from="1778137366054" duration="864000" />
+      <workItem from="1778138402638" duration="3615000" />
+      <workItem from="1778596292420" duration="8716000" />
+      <workItem from="1778664553146" duration="1227000" />
+      <workItem from="1778667434341" duration="23444000" />
+      <workItem from="1778742081991" duration="31000" />
+      <workItem from="1779271049880" duration="23057000" />
+      <workItem from="1779347486472" duration="2602000" />
+      <workItem from="1779893868854" duration="5393000" />
+      <workItem from="1779951970602" duration="2868000" />
+      <workItem from="1780408308225" duration="571000" />
+    </task>
+    <servers />
+  </component>
+  <component name="TypeScriptGeneratedFilesManager">
+    <option name="version" value="3" />
+  </component>
+  <component name="UnknownFeatures">
+    <option featureType="com.intellij.fileTypeFactory" implementationName="*.prisma" />
+  </component>
+</project>

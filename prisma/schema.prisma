@@ -1,0 +1,72 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Vehicle {
+  id      Int     @id @default(autoincrement())
+  owner   String
+  model   String
+  plate   String
+  problem String
+  status  String
+  cost    Float
+}
+
+model User {
+  id       Int    @id @default(autoincrement())
+  email    String @unique
+  password String
+  roleId   Int
+  role     Role   @relation(fields: [roleId], references: [id])
+
+  logs        Log[]
+  suspicious  SuspiciousUser[]
+}
+
+model Role {
+  id          Int               @id @default(autoincrement())
+  name        String            @unique
+  users       User[]
+  permissions RolePermission[]
+}
+
+model Permission {
+  id          Int               @id @default(autoincrement())
+  name        String            @unique
+  roles       RolePermission[]
+}
+
+model RolePermission {
+  roleId       Int
+  permissionId Int
+
+  role        Role        @relation(fields: [roleId], references: [id])
+  permission  Permission  @relation(fields: [permissionId], references: [id])
+
+  @@id([roleId, permissionId])
+}
+
+model Log {
+  id        Int      @id @default(autoincrement())
+  userId    Int
+  role      String
+  action    String
+  createdAt DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id])
+}
+
+model SuspiciousUser {
+  id        Int      @id @default(autoincrement())
+  userId    Int      @unique
+  reason    String
+  score     Int
+  createdAt DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id])
+}

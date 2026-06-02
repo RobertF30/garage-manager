@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Dashboard</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="js/session.js"></script>
+</head>
+<body>
+
+<!-- BLUE HEADER -->
+<div class="custom-header py-4 shadow">
+  <div class="container text-center">
+    <h3 class="mb-0">Repair Jobs</h3>
+  </div>
+</div>
+
+<!-- ACTION BUTTONS -->
+<div class="container mt-4 d-flex justify-content-between fade-in">
+  <div class="d-flex gap-2">
+    <button id="goStatsBtn" class="btn btn-secondary">Statistics</button>
+    <button id="goAddBtn" class="btn btn-success">Add New Repair Job</button>
+    <button id="goChatBtn" class="btn btn-secondary">Chat</button>
+    <button id="adminControls" class="btn btn-secondary" onclick="viewSuspicious()">Admin</button>
+  </div>
+
+  <!-- NEW BUTTONS -->
+  <div class="d-flex gap-2">
+    <button id="startGenBtn" class="btn btn-primary">Start Generator</button>
+    <button id="stopGenBtn" class="btn btn-danger">Stop Generator</button>
+  </div>
+</div>
+
+<!-- TABLE -->
+<div class="container mt-3 fade-in">
+  <div class="card p-3 shadow">
+    <div class="table-responsive">
+      <table class="table table-striped table-hover align-middle">
+        <thead id="tblHead" class="table-dark">
+        <tr>
+          <th>Customer</th>
+          <th>Plate</th>
+          <th>Car Model</th>
+          <th>Status</th>
+          <th>Actions</th>
+        </tr>
+        </thead>
+        <tbody id="tableBody"></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<div class="card p-3 shadow">
+  <div id="pagination" class="d-flex justify-content-center mt-3 gap-2"></div>
+</div>
+
+<script src="js/cookies.js"></script>
+<script src="js/tracking.js"></script>
+<script src="js/data.js"></script>
+<script src="js/dashboard.js"></script>
+
+</body>
+</html>

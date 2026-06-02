@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Real-Time Chat</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="js/session.js"></script>
+
+  <style>
+    #chatBox {
+      height: 380px;
+      overflow-y: auto;
+      padding: 15px;
+      background: #f8f9fa;
+      border-radius: 10px;
+      border: 1px solid #ddd;
+    }
+
+    .msg {
+      margin: 8px 0;
+      padding: 10px 12px;
+      background: white;
+      border-radius: 10px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+      font-size: 16px;
+    }
+
+    .sender {
+      font-weight: bold;
+      color: #1A237E;
+      margin-right: 5px;
+    }
+
+    #messageInput {
+      font-size: 16px;
+      padding: 10px;
+    }
+
+    .fade-in {
+      animation: fadeIn 0.6s ease-in;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .btn-secondary {
+      background: #E77814;
+      border: none;
+    }
+
+    .btn-secondary:hover {
+      background: #ff8f00;
+    }
+
+    .btn-primary {
+      background: #1A237E;
+      border: none;
+    }
+
+    .btn-primary:hover {
+      background: #303f9f;
+    }
+
+  </style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+<div class="custom-header py-4 shadow">
+  <div class="container text-center">
+    <h3 class="mb-0">Real-Time Chat</h3>
+  </div>
+</div>
+
+<!-- BACK -->
+<div class="container mt-3">
+  <button class="btn btn-secondary" onclick="window.location.href='dashboard.html'">
+    ← Back to Dashboard
+  </button>
+</div>
+
+<!-- CHAT -->
+<div class="container mt-3 fade-in">
+  <div class="card p-3 shadow">
+
+    <div id="chatBox"></div>
+
+    <div class="input-group mt-3">
+      <input id="messageInput" class="form-control" placeholder="Type a message...">
+      <button class="btn btn-primary" onclick="sendMessage()">Send</button>
+    </div>
+
+  </div>
+</div>
+
+<script>
+  let ws;
+  const user = JSON.parse(sessionStorage.getItem("user")) || { email: "guest" };
+
+  const chatBox = document.getElementById("chatBox");
+
+  // -----------------------------
+  // LOAD OLD MESSAGES FROM DB
+  // -----------------------------
+  async function loadHistory() {
+    try {
+      const res = await fetch("/chat/history");
+      const messages = await res.json();
+
+      messages.forEach(msg => {
+        chatBox.innerHTML += `
+          <div class="msg">
+            <span class="sender">${msg.sender}:</span> ${msg.text}
+          </div>
+        `;
+      });
+
+      chatBox.scrollTop = chatBox.scrollHeight;
+    } catch (err) {
+      console.error("Failed to load chat history", err);
+    }
+  }
+
+  loadHistory();
+
+  // -----------------------------
+  // WEBSOCKET
+  // -----------------------------
+  ws = new WebSocket(
+          (window.location.protocol === "https:" ? "wss://" : "ws://") +
+          window.location.host +
+          "/chat"
+  );
+
+  ws.onmessage = (event) => {
+    const msg = JSON.parse(event.data);
+
+    chatBox.innerHTML += `
+      <div class="msg">
+        <span class="sender">${msg.sender}:</span> ${msg.text}
+      </div>
+    `;
+
+    chatBox.scrollTop = chatBox.scrollHeight;
+  };
+
+  function sendMessage() {
+    const input = document.getElementById("messageInput");
+    const text = input.value.trim();
+
+    if (!text) return;
+
+    ws.send(JSON.stringify({
+      sender: user.email,
+      text: text
+    }));
+
+    input.value = "";
+  }
+</script>
+
+</body>
+</html>

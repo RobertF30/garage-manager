@@ -1,0 +1,308 @@
+
+.logo-img {
+      max-width: 600px;
+    }
+
+.container {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 10px;
+}
+    
+@font-face {
+  font-family: "MyCustomFont";
+  src: url("../pricedown/pricedown bl.ttf") format("truetype");
+}
+
+#goStatsBtn {
+    background-color: #1A237E;
+  font-family: "MyCustomFont", Arial, sans-serif;
+  font-size: 28px;
+  border: none;
+}
+
+#goAddBtn{
+    background-color: #E77814;
+  font-family: "MyCustomFont", Arial, sans-serif;
+  font-size: 28px;
+  border: none;
+    
+}
+
+#goChatBtn{
+    background-color: #1A237E;
+    font-family: "MyCustomFont", Arial, sans-serif;
+    font-size: 28px;
+    border: none;
+}
+#adminControls{
+    background-color: #1A237E;
+    font-family: "MyCustomFont", Arial, sans-serif;
+    font-size: 28px;
+    border: none;
+}
+
+#startGenBtn{
+    background-color: #E77814;
+    font-family: "MyCustomFont", Arial, sans-serif;
+    font-size: 16px;
+    border: none;
+}
+
+#stopGenBtn{
+    background-color: #1A237E;
+    font-family: "MyCustomFont", Arial, sans-serif;
+    font-size: 16px;
+    border: none;
+}
+
+#prevBtn{
+    background-color: #1A237E;
+    font-family: "MyCustomFont", Arial, sans-serif;
+    font-size: 16px;
+    border: none;
+}
+
+#nextBtn{
+    background-color: #1A237E;
+    font-family: "MyCustomFont", Arial, sans-serif;
+    font-size: 16px;
+    border: none;
+}
+
+#view_act{
+    background-color: #E77814;
+  font-family: "MyCustomFont", Arial, sans-serif;
+  font-size: 14px;
+    color: white;
+    border: none;
+}
+
+#edit_act{
+    background-color: #1A237E;
+  font-family: "MyCustomFont", Arial, sans-serif;
+  font-size: 14px;
+    color: white;
+    border: none;
+}
+
+#delete_act{
+    background-color: #1A237E;
+  font-family: "MyCustomFont", Arial, sans-serif;
+  font-size: 14px;
+    color: white;
+    border: none;
+}
+
+
+
+#tblHead{
+    font-family: "Impact", Arial, sans-serif;
+  font-size: 22px;
+  font-weight: bold;
+    
+}
+
+#motto{
+    font-family: "Impact", Arial, sans-serif;
+  font-size: 22px;
+  font-weight: bold;
+    
+}
+
+#loginBtn{
+  background-color: #1A237E;
+  font-family: "MyCustomFont", Arial, sans-serif;
+  font-size: 32px;
+  border: none;
+    
+}
+
+body{
+    font-family: "Impact", Arial, sans-serif;
+}
+
+#registerBtn{
+  background-color: #1A237E;
+  font-family: "MyCustomFont", Arial, sans-serif;
+  font-size: 32px;
+  border: none; 
+}
+
+#saveBtn{
+    background-color: #1A237E;
+  font-family: "MyCustomFont", Arial, sans-serif;
+  font-size: 64px;
+  border: none; 
+}
+
+#cancelBtn{
+    background-color: #E77814;
+  font-family: "MyCustomFont", Arial, sans-serif;
+  font-size: 64px;
+  border: none;
+}
+
+#toggleChartBtn{
+    background-color: #1A237E;
+  font-family: "MyCustomFont", Arial, sans-serif;
+  font-size: 32px;
+  border: none;
+}
+
+#editBtn{
+    background-color: #1A237E;
+  font-family: "MyCustomFont", Arial, sans-serif;
+  font-size: 22px;
+  border: none;
+}
+
+#deleteBtn{
+    background-color: #1A237E;
+  font-family: "MyCustomFont", Arial, sans-serif;
+  font-size: 22px;
+  border: none;
+}
+
+#backBtn2{
+    background-color: #E77814;
+  font-family: "MyCustomFont", Arial, sans-serif;
+  font-size: 64px;
+  border: none;
+}
+
+#backBtn{
+    background-color: #1A237E;
+  font-family: "MyCustomFont", Arial, sans-serif;
+  font-size: 32px;
+  border: none;
+}
+
+tr{
+    font-family: "Impact", Arial, sans-serif;
+}
+
+.custom-header {
+  background-color: #1A237E;
+  color: white;
+  
+}
+
+.custom-header h3 {
+  font-size: 64px;
+  font-family: "MyCustomFont", Arial, sans-serif;
+  font-weight: bold;
+}
+
+input, select, textarea {
+    width: 100%;
+    font-size: 16px;
+}
+
+button {
+    padding: 12px 16px;
+    font-size: 16px;
+    transition: all 0.2s ease;
+}
+
+button:hover {
+    transform: scale(1.05);
+    opacity: 0.9;
+}
+
+button:active {
+    transform: scale(0.97);
+}
+
+.fade-in {
+    animation: fadeIn 0.8s ease-in;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+tr {
+    transition: background-color 0.2s ease;
+}
+
+tr:hover {
+    background-color: rgba(0, 0, 0, 0.05);
+}
+
+body {
+    animation: fadeInPage 0.3s ease;
+}
+
+.d-flex button {
+    transition: transform 0.2s ease;
+}
+
+.d-flex button:hover {
+    transform: translateY(-2px);
+}
+
+@media (max-width: 768px) {
+    .d-flex {
+        flex-direction: column;
+    }
+
+    .gap-4 {
+        gap: 10px;
+    }
+}
+
+
+.btn-primary {
+    background: #1A237E;
+    border: none;
+}
+
+.btn-primary:hover {
+    background: #303f9f;
+}
+
+.btn-danger {
+    background: #E77814;
+    border: none;
+}
+
+.btn-danger:hover {
+    background: #ff8f00;
+}
+
+.btn-secondary {
+    background: #E77814;
+    border: none;
+}
+
+.btn-secondary:hover {
+    background: #ff8f00;
+}
+
+.danger {
+    color: #d32f2f;
+    font-weight: bold;
+}
+
+.ok {
+    color: #2e7d32;
+    font-weight: bold;
+}
+
+.badge-role {
+    background: #1A237E;
+    color: white;
+    padding: 4px 10px;
+    border-radius: 8px;
+    font-size: 11px;
+    width: fit-content;
+}

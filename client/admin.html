@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin Dashboard</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body>
+
+<div class="custom-header py-4 shadow">
+    <div class="container text-center">
+        <h3 class="mb-0 title-font">ADMIN CONTROL PANEL</h3>
+    </div>
+</div>
+
+<div class="container container-box">
+
+    <div class="row">
+
+        <!-- BACK -->
+        <div class="container mt-3">
+            <button class="btn btn-secondary" onclick="window.location.href='dashboard.html'">
+                ← Back to Dashboard
+            </button>
+        </div>
+
+        <!-- LOGS -->
+        <div class="col-md-8">
+            <div class="card p-3">
+                <h5>System Logs</h5>
+
+                <div class="mb-2">
+                    <input id="filterInput" class="form-control" placeholder="Filter by action (e.g. LOGIN, DELETE)">
+                </div>
+
+                <button class="btn btn-sm btn-primary mb-2" onclick="loadLogs()">
+                    Refresh Logs
+                </button>
+
+                <div id="logsBox"></div>
+            </div>
+        </div>
+
+        <!-- SUSPICIOUS USERS -->
+        <div class="col-md-4">
+            <div class="card p-3">
+                <h5>Suspicious Users</h5>
+
+                <button class="btn btn-sm btn-danger mb-2" onclick="loadSuspicious()">
+                    Refresh
+                </button>
+
+                <div id="susBox"></div>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<script>
+    const API_URL = `${window.location.protocol}//${window.location.host}/graphql`;
+
+    // ----------------------
+    // USER
+    // ----------------------
+    function getUser() {
+        try {
+            return JSON.parse(sessionStorage.getItem("user"));
+        } catch {
+            return null;
+        }
+    }
+
+    const user = getUser();
+
+    // ----------------------
+    // SECURITY CHECK
+    // ----------------------
+    if (!user || user.role?.toLowerCase() !== "admin") {
+        alert("Access denied: Admins only");
+        window.location.href = "dashboard.html";
+    }
+
+    // ----------------------
+    // GRAPHQL CALL (SAFE)
+    // ----------------------
+    async function gql(query) {
+        const token = sessionStorage.getItem("token");
+
+        const res = await fetch(API_URL, {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json",
+                ...(token && { "Authorization": `Bearer ${token}` })
+            },
+            body: JSON.stringify({ query })
+        });
+
+        const json = await res.json();
+
+        if (json.errors) {
+            console.error("GraphQL error:", json.errors);
+            return null;
+        }
+
+        return json.data;
+    }
+
+    // ----------------------
+    // LOAD LOGS
+    // ----------------------
+    async function loadLogs() {
+        const data = await gql(`
+            query {
+                logs {
+                    id
+                    userId
+                    role
+                    action
+                    createdAt
+                }
+            }
+        `);
+
+        const users = await gql(`
+            query {
+                users {
+                    id
+                    email
+                    role
+                    permissions
+                }
+            }`)
+
+        if (!data || !data.logs) {
+            console.error("Logs not available:", data);
+            return;
+        }
+
+
+        const filter = document.getElementById("filterInput").value?.toLowerCase() || "";
+        const logsBox = document.getElementById("logsBox");
+        logsBox.innerHTML = "";
+
+        data.logs
+            .filter(l => l.action.toLowerCase().includes(filter))
+            .forEach(log => {
+
+                let date;
+                const raw = log.createdAt;
+                if (!raw) {
+                    date = "N/A";
+                } else if (!isNaN(raw)) {
+                    // numeric timestamp string
+                    date = new Date(Number(raw)).toLocaleString();
+                } else {
+                    // ISO string fallback
+                    const d = new Date(raw);
+                    date = isNaN(d.getTime()) ? "N/A" : d.toLocaleString();
+                }
+                const user = users.users.find(u => u.id === log.userId);
+                logsBox.innerHTML += `
+                    <div class="log-entry">
+                        <span class="badge-role">${log.role}</span>
+                         <br><b>User:</b> ${user.email}
+                         <br><b>Action:</b> <span class="ok">${log.action}</span>
+                         <br><small>${date}</small>
+                         <hr>
+                    </div>
+                `;
+            });
+    }
+
+    // ----------------------
+    // LOAD SUSPICIOUS USERS
+    // ----------------------
+    async function loadSuspicious() {
+        const data = await gql(`
+            query {
+                suspiciousUsers {
+                    userId
+                    reason
+                    score
+                    createdAt
+                    user {
+                        email
+                    }
+                }
+            }
+        `);
+
+        if (!data || !data.suspiciousUsers) {
+            console.error("Suspicious users not available:", data);
+            return;
+        }
+
+        const box = document.getElementById("susBox");
+        box.innerHTML = "";
+
+        data.suspiciousUsers.forEach(u => {
+
+            const color = u.score > 70 ? "danger" : "ok";
+
+            box.innerHTML += `
+                <div class="mb-2">
+                    <b>User:</b> ${u.user?.email || "Unknown"}<br>
+
+                    <small>ID: ${u.userId}</small><br>
+
+                    <span class="${color}">
+                        Risk Score: ${u.score}
+                    </span><br>
+
+                    <small>${u.reason}</small>
+                </div>
+                <hr>
+            `;
+        });
+    }
+
+    // ----------------------
+    // LIVE FILTER
+    // ----------------------
+    document.getElementById("filterInput").addEventListener("input", loadLogs);
+
+    // INITIAL LOAD
+    loadLogs();
+    loadSuspicious();
+</script>
+
+</body>
+</html>

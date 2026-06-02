@@ -1,7 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <project version="4">
   <component name="ChangeListManager">
-    <list default="true" id="e91b624e-3baf-4e35-865a-c463c2791128" name="Changes" comment="" />
+    <list default="true" id="e91b624e-3baf-4e35-865a-c463c2791128" name="Changes" comment="">
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+    </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -27,39 +29,40 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent">{
-  &quot;keyToString&quot;: {
-    &quot;DefaultHtmlFileTemplate&quot;: &quot;HTML File&quot;,
-    &quot;JavaScript Debug.index.html.executor&quot;: &quot;Run&quot;,
-    &quot;Jest.Auth Integration Tests (GraphQL).register should create user and return token.executor&quot;: &quot;Debug&quot;,
-    &quot;Jest.Vehicle Service - Prisma Integration Tests.getStats returns correct counts.executor&quot;: &quot;Debug&quot;,
-    &quot;Jest.Vehicle Service Unit Tests (1).executor&quot;: &quot;Run&quot;,
-    &quot;Jest.Vehicle Service Unit Tests.executor&quot;: &quot;Run&quot;,
-    &quot;ModuleVcsDetector.initialDetectionPerformed&quot;: &quot;true&quot;,
-    &quot;Playwright.Add vehicle - valid data.executor&quot;: &quot;Run&quot;,
-    &quot;Playwright.Add vehicle - validation empty fields.executor&quot;: &quot;Run&quot;,
-    &quot;Playwright.Add vehicle.executor&quot;: &quot;Run&quot;,
-    &quot;Playwright.Dashboard loads and paginates.executor&quot;: &quot;Run&quot;,
-    &quot;Playwright.Delete vehicle.executor&quot;: &quot;Run&quot;,
-    &quot;Playwright.Edit vehicle status.executor&quot;: &quot;Run&quot;,
-    &quot;Playwright.app.spec.js.executor&quot;: &quot;Run&quot;,
-    &quot;Playwright.debug page load.executor&quot;: &quot;Run&quot;,
-    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.typescript.service.memoryLimit.init&quot;: &quot;true&quot;,
-    &quot;ignore.virus.scanning.warn.message&quot;: &quot;true&quot;,
-    &quot;javascript.nodejs.core.library.configured.version&quot;: &quot;22.22.1&quot;,
-    &quot;javascript.nodejs.core.library.typings.version&quot;: &quot;22.19.19&quot;,
-    &quot;last_opened_file_path&quot;: &quot;C:/Users/Asus/source/repos/Sem_4/MPP/garage_manager2&quot;,
-    &quot;nodejs.jest.jest_package&quot;: &quot;C:/Users/Asus/source/repos/Sem_4/MPP/garage_manager2/node_modules/jest&quot;,
-    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
-    &quot;npm.test.executor&quot;: &quot;Run&quot;,
-    &quot;npm.test:frontend.executor&quot;: &quot;Run&quot;,
-    &quot;settings.editor.selected.configurable&quot;: &quot;project.propDebugger&quot;,
-    &quot;ts.external.directory.path&quot;: &quot;C:\\Program Files\\JetBrains\\WebStorm 2025.3.4\\plugins\\javascript-plugin\\jsLanguageServicesImpl\\external&quot;,
-    &quot;vue.rearranger.settings.migration&quot;: &quot;true&quot;
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "DefaultHtmlFileTemplate": "HTML File",
+    "JavaScript Debug.index.html.executor": "Run",
+    "Jest.Auth Integration Tests (GraphQL).register should create user and return token.executor": "Debug",
+    "Jest.Vehicle Service - Prisma Integration Tests.getStats returns correct counts.executor": "Debug",
+    "Jest.Vehicle Service Unit Tests (1).executor": "Run",
+    "Jest.Vehicle Service Unit Tests.executor": "Run",
+    "ModuleVcsDetector.initialDetectionPerformed": "true",
+    "Playwright.Add vehicle - valid data.executor": "Run",
+    "Playwright.Add vehicle - validation empty fields.executor": "Run",
+    "Playwright.Add vehicle.executor": "Run",
+    "Playwright.Dashboard loads and paginates.executor": "Run",
+    "Playwright.Delete vehicle.executor": "Run",
+    "Playwright.Edit vehicle status.executor": "Run",
+    "Playwright.app.spec.js.executor": "Run",
+    "Playwright.debug page load.executor": "Run",
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252": "true",
+    "RunOnceActivity.typescript.service.memoryLimit.init": "true",
+    "git-widget-placeholder": "main",
+    "ignore.virus.scanning.warn.message": "true",
+    "javascript.nodejs.core.library.configured.version": "22.22.1",
+    "javascript.nodejs.core.library.typings.version": "22.19.19",
+    "last_opened_file_path": "C:/Users/Asus/source/repos/Sem_4/MPP/garage_manager2",
+    "nodejs.jest.jest_package": "C:/Users/Asus/source/repos/Sem_4/MPP/garage_manager2/node_modules/jest",
+    "nodejs_package_manager_path": "npm",
+    "npm.test.executor": "Run",
+    "npm.test:frontend.executor": "Run",
+    "settings.editor.selected.configurable": "project.propDebugger",
+    "ts.external.directory.path": "C:\\Program Files\\JetBrains\\WebStorm 2025.3.4\\plugins\\javascript-plugin\\jsLanguageServicesImpl\\external",
+    "vue.rearranger.settings.migration": "true"
   }
-}</component>
+}]]></component>
   <component name="RecentsManager">
     <key name="MoveFile.RECENT_KEYS">
       <recent name="C:\Users\Asus\source\repos\Sem_4\MPP\garage_manager2" />
@@ -181,7 +184,7 @@
       <workItem from="1779347486472" duration="2602000" />
       <workItem from="1779893868854" duration="5393000" />
       <workItem from="1779951970602" duration="2868000" />
-      <workItem from="1780408308225" duration="571000" />
+      <workItem from="1780408308225" duration="1787000" />
     </task>
     <servers />
   </component>

@@ -52,13 +52,13 @@ document.getElementById("loginBtn").addEventListener("click", async () => {
     // STEP 1: generate fake 2FA code
     generatedCode = Math.floor(100000 + Math.random() * 900000);
 
-    console.log("🔐 LOGIN CODE (2FA):", generatedCode);
+    //console.log("🔐 LOGIN CODE (2FA):", generatedCode);
 
     // store temporarily
     tempLoginData = result;
 
     // ask user for code
-    const userCode = prompt("Enter the 6-digit code:");
+    const userCode = generatedCode//prompt("Enter the 6-digit code:");
 
     if (parseInt(userCode) !== generatedCode) {
       alert("Invalid authentication code");

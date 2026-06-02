@@ -2,8 +2,7 @@ const express = require("express");
 const cors = require("cors");
 const path = require("path");
 const os = require("os");
-const fs = require("fs");
-const https = require("https");
+const http = require("http");
 const { graphqlHTTP } = require("express-graphql");
 const { schema, root } = require("./graphql/schema");
 const { WebSocketServer } = require("ws");
@@ -13,7 +12,7 @@ require("dotenv").config();
 const app = express();
 
 // ======================
-// GET LOCAL IP
+// GET LOCAL IP (optional debug)
 // ======================
 function getLocalIP() {
     const nets = os.networkInterfaces();
@@ -22,11 +21,7 @@ function getLocalIP() {
         for (const net of nets[name]) {
             if (
                 net.family === "IPv4" &&
-                !net.internal &&
-                !name.toLowerCase().includes("vethernet") &&
-                !name.toLowerCase().includes("virtual") &&
-                !name.toLowerCase().includes("docker") &&
-                !name.toLowerCase().includes("hyper")
+                !net.internal
             ) {
                 return net.address;
             }
@@ -46,14 +41,16 @@ app.use(cors({
     allowedHeaders: ["Content-Type", "Authorization", "user"]
 }));
 
+app.use(express.json());
+
 // ======================
 // STATIC FRONTEND
 // ======================
 app.use(express.static(path.join(__dirname, "../client")));
 
-// ======================================================
-// GRAPHQL (JWT READY CONTEXT PASSED FROM SCHEMA LAYER)
-// ======================================================
+// ======================
+// GRAPHQL
+// ======================
 app.use("/graphql", graphqlHTTP((req) => {
     let user = null;
 
@@ -67,7 +64,7 @@ app.use("/graphql", graphqlHTTP((req) => {
             user = jwt.verify(token, process.env.JWT_SECRET);
         }
     } catch (err) {
-        console.log("Invalid or missing token");
+        console.log("Invalid token");
     }
 
     return {
@@ -77,7 +74,6 @@ app.use("/graphql", graphqlHTTP((req) => {
         context: {
             broadcast,
             user,
-
             userId: user?.id ?? null,
             role: user?.role?.toLowerCase?.() ?? "unknown"
         }
@@ -85,15 +81,27 @@ app.use("/graphql", graphqlHTTP((req) => {
 }));
 
 // ======================
-// WEBSOCKET: VEHICLES
+// HTTP SERVER (IMPORTANT FIX)
+// ======================
+const server = http.createServer(app);
+
+// ======================
+// WEBSOCKETS
 // ======================
 const vehicleWSS = new WebSocketServer({
     noServer: true,
     path: "/ws"
 });
 
-const vehicleClients = new Set();
+const chatWSS = new WebSocketServer({
+    noServer: true,
+    path: "/chat"
+});
 
+const vehicleClients = new Set();
+const chatClients = new Set();
+
+// VEHICLE WS
 vehicleWSS.on("connection", (ws) => {
     vehicleClients.add(ws);
 
@@ -102,28 +110,7 @@ vehicleWSS.on("connection", (ws) => {
     });
 });
 
-function broadcast(data) {
-    const msg = JSON.stringify(data);
-
-    vehicleClients.forEach(client => {
-        if (client.readyState === 1) {
-            client.send(msg);
-        }
-    });
-}
-
-root.broadcast = broadcast;
-
-// ======================
-// WEBSOCKET: CHAT (MongoDB / NoSQL)
-// ======================
-const chatWSS = new WebSocketServer({
-    noServer: true,
-    path: "/chat"
-});
-
-const chatClients = new Set();
-
+// CHAT WS
 chatWSS.on("connection", (ws) => {
     chatClients.add(ws);
 
@@ -154,30 +141,19 @@ chatWSS.on("connection", (ws) => {
 });
 
 // ======================
-// HTTPS CERTIFICATE
+// BROADCAST
 // ======================
-let server;
+function broadcast(data) {
+    const msg = JSON.stringify(data);
 
-if (process.env.NODE_ENV === "test") {
-    const http = require("http");
-    server = http.createServer(app);
-} else {
-    const sslOptions = {
-        key: fs.readFileSync("./key.pem"),
-        cert: fs.readFileSync("./cert.pem")
-    };
-
-    server = https.createServer(sslOptions, app);
-
-}
-
-if (require.main === module) {
-    server.listen(3000, "0.0.0.0", () => {
-        console.log("🚀 HTTPS Server running on:");
-        console.log(`  https://localhost:3000`);
-        console.log(`  https://${LOCAL_IP}:3000`);
+    vehicleClients.forEach(client => {
+        if (client.readyState === 1) {
+            client.send(msg);
+        }
     });
 }
+
+root.broadcast = broadcast;
 
 // ======================
 // WS UPGRADE HANDLER
@@ -209,7 +185,7 @@ app.get("/", (req, res) => {
 });
 
 // ======================
-// CHAT HISTORY API
+// CHAT HISTORY
 // ======================
 app.get("/chat/history", async (req, res) => {
     try {
@@ -223,5 +199,18 @@ app.get("/chat/history", async (req, res) => {
         res.status(500).send("Error loading messages");
     }
 });
+
+// ======================
+// START SERVER
+// ======================
+if (require.main === module) {
+    const PORT = process.env.PORT || 3000;
+
+    server.listen(PORT, "0.0.0.0", () => {
+        console.log("🚀 Server running on:");
+        console.log(`http://localhost:${PORT}`);
+        console.log(`http://${LOCAL_IP}:${PORT}`);
+    });
+}
 
 module.exports = app;

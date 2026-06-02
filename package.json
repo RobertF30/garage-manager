@@ -2,8 +2,9 @@
   "name": "garage_manager",
   "version": "1.0.0",
   "description": "",
-  "main": "index.js",
+  "main": "server/app.js",
   "scripts": {
+    "start": "node server/app.js",
     "test": "jest --runInBand",
     "test:backend": "jest"
   },
